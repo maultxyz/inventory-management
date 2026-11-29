@@ -82,7 +82,9 @@ describe("ChecklistsPage", () => {
     const threeModuleDevice = within(
       checklistNamed("Device module (3-module kit)"),
     );
-    expect(threeModuleDevice.getByText(/no items are set up/i)).toBeInTheDocument();
+    expect(
+      threeModuleDevice.getByText(/no items are set up/i),
+    ).toBeInTheDocument();
     expect(
       threeModuleDevice.getByRole("button", {
         name: "Print Device module (3-module kit) checklists",
@@ -110,6 +112,40 @@ describe("ChecklistsPage", () => {
       within(printSheet as HTMLElement).getAllByText("Feeder module"),
     ).toHaveLength(6);
     await vi.waitFor(() => expect(print).toHaveBeenCalledTimes(1));
+  });
+
+  it("copies a module's checklist as a Markdown table or a list", async () => {
+    const user = userEvent.setup();
+    renderChecklistsPage();
+
+    await user.click(
+      screen.getByRole("button", { name: "Copy Sorting module checklist" }),
+    );
+    await user.click(
+      await screen.findByRole("menuitem", { name: /as a markdown table/i }),
+    );
+    await vi.waitFor(async () =>
+      expect(await navigator.clipboard.readText()).toContain(
+        "| 3 | Positional servo |  |",
+      ),
+    );
+
+    await user.click(
+      screen.getByRole("button", { name: "Copy Sorting module checklist" }),
+    );
+    await user.click(
+      await screen.findByRole("menuitem", { name: /as a list/i }),
+    );
+    await vi.waitFor(async () =>
+      expect(await navigator.clipboard.readText()).toBe(
+        [
+          "Sorting module",
+          "",
+          "- 1 × IR sensor (Bin 4)",
+          "- 3 × Positional servo",
+        ].join("\n"),
+      ),
+    );
   });
 
   it("asks to set up kit parts when no item is one", () => {

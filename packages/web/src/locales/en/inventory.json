@@ -353,6 +353,24 @@
     "print": "Print",
     "printLabel": "Print {{module}} checklists",
     "quantity": "{{quantity}} ×",
-    "printedLocation": " ({{location}})"
+    "printedLocation": " ({{location}})",
+    "copy": {
+      "button": "Copy",
+      "buttonLabel": "Copy {{module}} checklist",
+      "formats": {
+        "markdownTable": "As a Markdown table",
+        "list": "As a list"
+      },
+      "columns": {
+        "quantity": "Qty",
+        "part": "Part",
+        "location": "Location"
+      },
+      "copied": {
+        "markdownTable": "Copied the {{module}} checklist as a Markdown table.",
+        "list": "Copied the {{module}} checklist as a list."
+      },
+      "failed": "Could not copy to the clipboard."
+    }
   }
 }

@@ -1,4 +1,7 @@
-import type { ChecklistSheetLayout } from "@/lib/interfaces/checklists";
+import type {
+  ChecklistCopyFormat,
+  ChecklistSheetLayout,
+} from "@/lib/interfaces/checklists";
 import type { HotkeyId } from "@/lib/interfaces/hotkeys";
 import type { ModuleType } from "@inventory/shared";
 
@@ -24,4 +27,27 @@ export const CHECKLIST_PRINT_HOTKEYS: Record<ModuleType, HotkeyId> = {
   threeModuleDeviceModule: "printThreeModuleDeviceModuleChecklist",
   fiveModuleDeviceModule: "printFiveModuleDeviceModuleChecklist",
   sortingModule: "printSortingModuleChecklist",
+};
+
+export const CHECKLIST_COPY_FORMATS: ChecklistCopyFormat[] = [
+  "markdownTable",
+  "list",
+];
+
+export const CHECKLIST_COPY_HOTKEYS: Record<
+  ChecklistCopyFormat,
+  Record<ModuleType, HotkeyId>
+> = {
+  markdownTable: {
+    feederModule: "copyFeederModuleChecklistTable",
+    threeModuleDeviceModule: "copyThreeModuleDeviceModuleChecklistTable",
+    fiveModuleDeviceModule: "copyFiveModuleDeviceModuleChecklistTable",
+    sortingModule: "copySortingModuleChecklistTable",
+  },
+  list: {
+    feederModule: "copyFeederModuleChecklistList",
+    threeModuleDeviceModule: "copyThreeModuleDeviceModuleChecklistList",
+    fiveModuleDeviceModule: "copyFiveModuleDeviceModuleChecklistList",
+    sortingModule: "copySortingModuleChecklistList",
+  },
 };

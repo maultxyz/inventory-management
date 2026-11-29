@@ -1,15 +1,26 @@
 import { HotkeyHint } from "@/components/hotkey-hint";
 import { Button } from "@/components/ui/button";
-import { CHECKLIST_PRINT_HOTKEYS } from "@/lib/constants/checklists";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  CHECKLIST_COPY_FORMATS,
+  CHECKLIST_COPY_HOTKEYS,
+  CHECKLIST_PRINT_HOTKEYS,
+} from "@/lib/constants/checklists";
 import { formatQuantity } from "@/lib/format";
 import type { ModuleChecklistCardProps } from "@/lib/interfaces/checklists";
-import { IconPrinter } from "@tabler/icons-react";
+import { IconCopy, IconPrinter } from "@tabler/icons-react";
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
 
 export function ModuleChecklistCard({
   checklist,
   onPrint,
+  onCopy,
 }: ModuleChecklistCardProps) {
   const { t } = useTranslation("inventory");
   const headingId = useId();
@@ -33,19 +44,51 @@ export function ModuleChecklistCard({
             {t("checklists.partCount", { count: entries.length })}
           </p>
         </div>
-        <Button
-          variant="outline"
-          disabled={entries.length === 0}
-          aria-label={t("checklists.printLabel", { module: moduleName })}
-          onClick={() => onPrint(checklist)}
-        >
-          <IconPrinter />
-          {t("checklists.print")}
-          <HotkeyHint
-            id={CHECKLIST_PRINT_HOTKEYS[moduleType]}
-            className="touch:hidden"
-          />
-        </Button>
+        <div className="flex shrink-0 items-center gap-1.5">
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              disabled={entries.length === 0}
+              render={
+                <Button
+                  variant="outline"
+                  aria-label={t("checklists.copy.buttonLabel", {
+                    module: moduleName,
+                  })}
+                >
+                  <IconCopy />
+                  {t("checklists.copy.button")}
+                </Button>
+              }
+            />
+            <DropdownMenuContent align="end">
+              {CHECKLIST_COPY_FORMATS.map((format) => (
+                <DropdownMenuItem
+                  key={format}
+                  onClick={() => onCopy(checklist, format)}
+                >
+                  {t(`checklists.copy.formats.${format}`)}
+                  <HotkeyHint
+                    id={CHECKLIST_COPY_HOTKEYS[format][moduleType]}
+                    className="ml-auto pl-4 touch:hidden"
+                  />
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+          <Button
+            variant="outline"
+            disabled={entries.length === 0}
+            aria-label={t("checklists.printLabel", { module: moduleName })}
+            onClick={() => onPrint(checklist)}
+          >
+            <IconPrinter />
+            {t("checklists.print")}
+            <HotkeyHint
+              id={CHECKLIST_PRINT_HOTKEYS[moduleType]}
+              className="touch:hidden"
+            />
+          </Button>
+        </div>
       </div>
       {entries.length === 0 ? (
         <p className="p-4 text-xs text-foreground/70 md:p-2.5 tablet:p-3.5">

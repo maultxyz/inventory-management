@@ -45,6 +45,14 @@ export type HotkeyId =
   | "printThreeModuleDeviceModuleChecklist"
   | "printFiveModuleDeviceModuleChecklist"
   | "printSortingModuleChecklist"
+  | "copyFeederModuleChecklistTable"
+  | "copyThreeModuleDeviceModuleChecklistTable"
+  | "copyFiveModuleDeviceModuleChecklistTable"
+  | "copySortingModuleChecklistTable"
+  | "copyFeederModuleChecklistList"
+  | "copyThreeModuleDeviceModuleChecklistList"
+  | "copyFiveModuleDeviceModuleChecklistList"
+  | "copySortingModuleChecklistList"
   | "scanAdjustLast";
 
 export interface HotkeyCombo {

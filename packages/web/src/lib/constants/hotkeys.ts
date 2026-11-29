@@ -91,6 +91,38 @@ export const HOTKEYS: Record<HotkeyId, HotkeyDefinition> = {
     keys: [{ key: "d", shift: true }],
   },
   printSortingModuleChecklist: { group: "checklists", keys: [{ key: "s" }] },
+  copyFeederModuleChecklistTable: {
+    group: "checklists",
+    keys: [{ key: "t" }, { key: "f" }],
+  },
+  copyThreeModuleDeviceModuleChecklistTable: {
+    group: "checklists",
+    keys: [{ key: "t" }, { key: "d" }],
+  },
+  copyFiveModuleDeviceModuleChecklistTable: {
+    group: "checklists",
+    keys: [{ key: "t" }, { key: "d", shift: true }],
+  },
+  copySortingModuleChecklistTable: {
+    group: "checklists",
+    keys: [{ key: "t" }, { key: "s" }],
+  },
+  copyFeederModuleChecklistList: {
+    group: "checklists",
+    keys: [{ key: "c" }, { key: "f" }],
+  },
+  copyThreeModuleDeviceModuleChecklistList: {
+    group: "checklists",
+    keys: [{ key: "c" }, { key: "d" }],
+  },
+  copyFiveModuleDeviceModuleChecklistList: {
+    group: "checklists",
+    keys: [{ key: "c" }, { key: "d", shift: true }],
+  },
+  copySortingModuleChecklistList: {
+    group: "checklists",
+    keys: [{ key: "c" }, { key: "s" }],
+  },
   scanAdjustLast: { group: "scan", keys: [{ key: "a" }] },
 };
 

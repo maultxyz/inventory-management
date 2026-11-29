@@ -3,6 +3,7 @@ import { ListSkeleton } from "@/components/list-skeleton";
 import { LoadErrorCallout } from "@/components/load-error-callout";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
+import { useChecklistCopying } from "@/features/checklists/api/use-checklist-copying";
 import { useChecklistPrinting } from "@/features/checklists/api/use-checklist-printing";
 import { ChecklistPrintSheet } from "@/features/checklists/components/checklist-print-sheet";
 import { ModuleChecklistCard } from "@/features/checklists/components/module-checklist-card";
@@ -10,6 +11,8 @@ import { useItems } from "@/features/items/api/use-items";
 import { useHotkeys } from "@/hooks/use-hotkeys";
 import {
   CHECKLIST_COPIES_PER_SHEET,
+  CHECKLIST_COPY_FORMATS,
+  CHECKLIST_COPY_HOTKEYS,
   CHECKLIST_PRINT_HOTKEYS,
 } from "@/lib/constants/checklists";
 import { ITEMS_PATH, PAGE_BODY_CLASS } from "@/lib/constants/nav";
@@ -25,6 +28,7 @@ export default function ChecklistsPage() {
   const { t } = useTranslation("inventory");
   const items = useItems();
   const { printJob, printChecklist, finishPrinting } = useChecklistPrinting();
+  const copyChecklist = useChecklistCopying();
   const checklists = useMemo<ModuleChecklist[]>(
     () =>
       MODULE_TYPES.map((moduleType) => ({
@@ -39,9 +43,15 @@ export default function ChecklistsPage() {
     Object.fromEntries(
       checklists
         .filter((checklist) => checklist.entries.length > 0)
-        .map((checklist) => [
-          CHECKLIST_PRINT_HOTKEYS[checklist.moduleType],
-          () => printChecklist(checklist),
+        .flatMap((checklist) => [
+          [
+            CHECKLIST_PRINT_HOTKEYS[checklist.moduleType],
+            () => printChecklist(checklist),
+          ],
+          ...CHECKLIST_COPY_FORMATS.map((format) => [
+            CHECKLIST_COPY_HOTKEYS[format][checklist.moduleType],
+            () => void copyChecklist(checklist, format),
+          ]),
         ]),
     ) as HotkeyHandlers,
   );
@@ -81,6 +91,9 @@ export default function ChecklistsPage() {
                   key={checklist.moduleType}
                   checklist={checklist}
                   onPrint={printChecklist}
+                  onCopy={(checklist, format) =>
+                    void copyChecklist(checklist, format)
+                  }
                 />
               ))}
             </div>
