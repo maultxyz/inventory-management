@@ -356,21 +356,37 @@
     "printedLocation": " ({{location}})",
     "copy": {
       "button": "Copy",
-      "buttonLabel": "Copy {{module}} checklist",
+      "checklistLabel": "Copy {{module}} checklist",
+      "checklistName": "the {{module}} checklist",
       "formats": {
+        "list": "As a list",
         "markdownTable": "As a Markdown table",
-        "list": "As a list"
+        "htmlTable": "As an HTML table"
       },
+      "copied": {
+        "list": "Copied {{name}} as a list.",
+        "markdownTable": "Copied {{name}} as a Markdown table.",
+        "htmlTable": "Copied {{name}} as an HTML table."
+      },
+      "failed": "Could not copy to the clipboard.",
       "columns": {
         "quantity": "Qty",
         "part": "Part",
         "location": "Location"
-      },
-      "copied": {
-        "markdownTable": "Copied the {{module}} checklist as a Markdown table.",
-        "list": "Copied the {{module}} checklist as a list."
-      },
-      "failed": "Could not copy to the clipboard."
+      }
+    },
+    "kitContents": {
+      "copy": "Copy kit contents",
+      "label": "Copy what is included in each kit",
+      "name": "the kit contents",
+      "sameAsThreeModuleKit": "-",
+      "listItem": "{{item}}: {{threeModuleKitQuantity}} in a 3-module kit, {{fiveModuleKitQuantity}} in a 5-module kit",
+      "listItemSameInBothKits": "{{item}}: {{quantity}} in either kit",
+      "columns": {
+        "item": "Item",
+        "threeModuleKit": "Quantity 3",
+        "fiveModuleKit": "Quantity 5"
+      }
     }
   }
 }

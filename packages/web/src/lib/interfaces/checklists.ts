@@ -1,3 +1,4 @@
+import type { HotkeyId } from "@/lib/interfaces/hotkeys";
 import type { ModuleChecklistEntry, ModuleType } from "@inventory/shared";
 
 export interface ChecklistSheetLayout {
@@ -9,7 +10,31 @@ export interface ChecklistSheetLayout {
   checklistPaddingIn: number;
 }
 
-export type ChecklistCopyFormat = "markdownTable" | "list";
+export type ChecklistCopyFormat = "list" | "markdownTable" | "htmlTable";
+
+export type ChecklistCopyTarget = ModuleType | "kitContents";
+
+export interface CopyableTableColumn {
+  label: string;
+  alignsRight: boolean;
+}
+
+export interface CopyableTable {
+  name: string;
+  title: string | null;
+  columns: CopyableTableColumn[];
+  rows: string[][];
+  listItems: string[];
+}
+
+export interface ChecklistCopyMenuProps {
+  label: string;
+  buttonText: string;
+  variant: "default" | "outline";
+  disabled: boolean;
+  hotkeys: Record<ChecklistCopyFormat, HotkeyId>;
+  onCopy: (format: ChecklistCopyFormat) => void;
+}
 
 export interface ModuleChecklist {
   moduleType: ModuleType;

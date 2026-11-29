@@ -2,6 +2,7 @@ import type {
   BuildCapacity,
   BuildUnit,
   InventoryItem,
+  KitContentsEntry,
   KitCounts,
   ModuleChecklistEntry,
   ModuleCounts,
@@ -178,5 +179,26 @@ export function moduleChecklistOf(
       quantityPerModule: quantityNeededForModules(part, perModule),
     }))
     .filter((entry) => entry.quantityPerModule > 0)
+    .sort((a, b) => a.itemName.localeCompare(b.itemName));
+}
+
+export function kitContentsOf(parts: KitPart[]): KitContentsEntry[] {
+  return parts
+    .map((part) => ({
+      itemGuid: part.guid,
+      itemName: part.name,
+      threeModuleKitQuantity: quantityNeededForModules(
+        part,
+        MODULE_COUNTS_BY_BUILD_UNIT.threeModuleKit,
+      ),
+      fiveModuleKitQuantity: quantityNeededForModules(
+        part,
+        MODULE_COUNTS_BY_BUILD_UNIT.fiveModuleKit,
+      ),
+    }))
+    .filter(
+      (entry) =>
+        entry.threeModuleKitQuantity > 0 || entry.fiveModuleKitQuantity > 0,
+    )
     .sort((a, b) => a.itemName.localeCompare(b.itemName));
 }

@@ -1,31 +1,34 @@
-import {
-  checklistListOf,
-  checklistMarkdownTableOf,
-} from "@/features/checklists/lib/checklist-text";
+import { copyTextOf } from "@/features/checklists/lib/copyable-table";
 import type {
   ChecklistCopyFormat,
-  ModuleChecklist,
+  CopyableTable,
 } from "@/lib/interfaces/checklists";
 import { toast } from "@/lib/toast";
 import { useTranslation } from "react-i18next";
 
+async function writeToClipboard(text: string, format: ChecklistCopyFormat) {
+  if (format !== "htmlTable") {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  await navigator.clipboard.write([
+    new ClipboardItem({
+      "text/plain": new Blob([text], { type: "text/plain" }),
+      "text/html": new Blob([text], { type: "text/html" }),
+    }),
+  ]);
+}
+
 export function useChecklistCopying() {
   const { t } = useTranslation("inventory");
 
-  return async (checklist: ModuleChecklist, format: ChecklistCopyFormat) => {
-    const text =
-      format === "markdownTable"
-        ? checklistMarkdownTableOf(checklist, t)
-        : checklistListOf(checklist, t);
-    const moduleName = t(`kits.unitNames.${checklist.moduleType}`);
+  return async (table: CopyableTable, format: ChecklistCopyFormat) => {
     try {
-      await navigator.clipboard.writeText(text);
+      await writeToClipboard(copyTextOf(table, format), format);
     } catch {
       toast.error(t("checklists.copy.failed"));
       return;
     }
-    toast.success(
-      t(`checklists.copy.copied.${format}`, { module: moduleName }),
-    );
+    toast.success(t(`checklists.copy.copied.${format}`, { name: table.name }));
   };
 }

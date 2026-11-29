@@ -64,6 +64,13 @@ export interface ModuleChecklistEntry {
   quantityPerModule: number;
 }
 
+export interface KitContentsEntry {
+  itemGuid: string;
+  itemName: string;
+  threeModuleKitQuantity: number;
+  fiveModuleKitQuantity: number;
+}
+
 export interface BuildCapacity {
   buildUnit: BuildUnit;
   hasAssignedParts: boolean;

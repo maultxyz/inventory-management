@@ -91,37 +91,65 @@ export const HOTKEYS: Record<HotkeyId, HotkeyDefinition> = {
     keys: [{ key: "d", shift: true }],
   },
   printSortingModuleChecklist: { group: "checklists", keys: [{ key: "s" }] },
-  copyFeederModuleChecklistTable: {
+  copyFeederModuleChecklistAsList: {
     group: "checklists",
-    keys: [{ key: "t" }, { key: "f" }],
+    keys: [{ key: "l" }, { key: "f" }],
   },
-  copyThreeModuleDeviceModuleChecklistTable: {
+  copyThreeModuleDeviceModuleChecklistAsList: {
     group: "checklists",
-    keys: [{ key: "t" }, { key: "d" }],
+    keys: [{ key: "l" }, { key: "d" }],
   },
-  copyFiveModuleDeviceModuleChecklistTable: {
+  copyFiveModuleDeviceModuleChecklistAsList: {
     group: "checklists",
-    keys: [{ key: "t" }, { key: "d", shift: true }],
+    keys: [{ key: "l" }, { key: "d", shift: true }],
   },
-  copySortingModuleChecklistTable: {
+  copySortingModuleChecklistAsList: {
     group: "checklists",
-    keys: [{ key: "t" }, { key: "s" }],
+    keys: [{ key: "l" }, { key: "s" }],
   },
-  copyFeederModuleChecklistList: {
+  copyKitContentsAsList: {
     group: "checklists",
-    keys: [{ key: "c" }, { key: "f" }],
+    keys: [{ key: "l" }, { key: "k" }],
   },
-  copyThreeModuleDeviceModuleChecklistList: {
+  copyFeederModuleChecklistAsMarkdownTable: {
     group: "checklists",
-    keys: [{ key: "c" }, { key: "d" }],
+    keys: [{ key: "m" }, { key: "f" }],
   },
-  copyFiveModuleDeviceModuleChecklistList: {
+  copyThreeModuleDeviceModuleChecklistAsMarkdownTable: {
     group: "checklists",
-    keys: [{ key: "c" }, { key: "d", shift: true }],
+    keys: [{ key: "m" }, { key: "d" }],
   },
-  copySortingModuleChecklistList: {
+  copyFiveModuleDeviceModuleChecklistAsMarkdownTable: {
     group: "checklists",
-    keys: [{ key: "c" }, { key: "s" }],
+    keys: [{ key: "m" }, { key: "d", shift: true }],
+  },
+  copySortingModuleChecklistAsMarkdownTable: {
+    group: "checklists",
+    keys: [{ key: "m" }, { key: "s" }],
+  },
+  copyKitContentsAsMarkdownTable: {
+    group: "checklists",
+    keys: [{ key: "m" }, { key: "k" }],
+  },
+  copyFeederModuleChecklistAsHtmlTable: {
+    group: "checklists",
+    keys: [{ key: "h" }, { key: "f" }],
+  },
+  copyThreeModuleDeviceModuleChecklistAsHtmlTable: {
+    group: "checklists",
+    keys: [{ key: "h" }, { key: "d" }],
+  },
+  copyFiveModuleDeviceModuleChecklistAsHtmlTable: {
+    group: "checklists",
+    keys: [{ key: "h" }, { key: "d", shift: true }],
+  },
+  copySortingModuleChecklistAsHtmlTable: {
+    group: "checklists",
+    keys: [{ key: "h" }, { key: "s" }],
+  },
+  copyKitContentsAsHtmlTable: {
+    group: "checklists",
+    keys: [{ key: "h" }, { key: "k" }],
   },
   scanAdjustLast: { group: "scan", keys: [{ key: "a" }] },
 };

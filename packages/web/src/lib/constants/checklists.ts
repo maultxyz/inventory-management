@@ -1,5 +1,6 @@
 import type {
   ChecklistCopyFormat,
+  ChecklistCopyTarget,
   ChecklistSheetLayout,
 } from "@/lib/interfaces/checklists";
 import type { HotkeyId } from "@/lib/interfaces/hotkeys";
@@ -30,24 +31,38 @@ export const CHECKLIST_PRINT_HOTKEYS: Record<ModuleType, HotkeyId> = {
 };
 
 export const CHECKLIST_COPY_FORMATS: ChecklistCopyFormat[] = [
-  "markdownTable",
   "list",
+  "markdownTable",
+  "htmlTable",
 ];
 
 export const CHECKLIST_COPY_HOTKEYS: Record<
-  ChecklistCopyFormat,
-  Record<ModuleType, HotkeyId>
+  ChecklistCopyTarget,
+  Record<ChecklistCopyFormat, HotkeyId>
 > = {
-  markdownTable: {
-    feederModule: "copyFeederModuleChecklistTable",
-    threeModuleDeviceModule: "copyThreeModuleDeviceModuleChecklistTable",
-    fiveModuleDeviceModule: "copyFiveModuleDeviceModuleChecklistTable",
-    sortingModule: "copySortingModuleChecklistTable",
+  feederModule: {
+    list: "copyFeederModuleChecklistAsList",
+    markdownTable: "copyFeederModuleChecklistAsMarkdownTable",
+    htmlTable: "copyFeederModuleChecklistAsHtmlTable",
   },
-  list: {
-    feederModule: "copyFeederModuleChecklistList",
-    threeModuleDeviceModule: "copyThreeModuleDeviceModuleChecklistList",
-    fiveModuleDeviceModule: "copyFiveModuleDeviceModuleChecklistList",
-    sortingModule: "copySortingModuleChecklistList",
+  threeModuleDeviceModule: {
+    list: "copyThreeModuleDeviceModuleChecklistAsList",
+    markdownTable: "copyThreeModuleDeviceModuleChecklistAsMarkdownTable",
+    htmlTable: "copyThreeModuleDeviceModuleChecklistAsHtmlTable",
+  },
+  fiveModuleDeviceModule: {
+    list: "copyFiveModuleDeviceModuleChecklistAsList",
+    markdownTable: "copyFiveModuleDeviceModuleChecklistAsMarkdownTable",
+    htmlTable: "copyFiveModuleDeviceModuleChecklistAsHtmlTable",
+  },
+  sortingModule: {
+    list: "copySortingModuleChecklistAsList",
+    markdownTable: "copySortingModuleChecklistAsMarkdownTable",
+    htmlTable: "copySortingModuleChecklistAsHtmlTable",
+  },
+  kitContents: {
+    list: "copyKitContentsAsList",
+    markdownTable: "copyKitContentsAsMarkdownTable",
+    htmlTable: "copyKitContentsAsHtmlTable",
   },
 };

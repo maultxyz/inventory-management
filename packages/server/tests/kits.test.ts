@@ -1,6 +1,7 @@
 import {
   buildCapacityOf,
   buildUnitRemovalFormSchema,
+  kitContentsOf,
   moduleCountsOfBuildUnits,
   moduleChecklistOf,
   moduleCountsOfKits,
@@ -79,7 +80,10 @@ test("capacity is set by the scarcest part and names every limiting part", () =>
     "Positional servo",
   ]);
   assert.equal(buildCapacityOf(parts, "sortingModule").buildableCount, 6);
-  assert.equal(buildCapacityOf(parts, "threeModuleDeviceModule").buildableCount, 3);
+  assert.equal(
+    buildCapacityOf(parts, "threeModuleDeviceModule").buildableCount,
+    3,
+  );
 });
 
 test("capacity reports when no part is assigned to the build unit", () => {
@@ -128,7 +132,10 @@ test("removing single modules only needs that module's parts", () => {
 
 test("a removal needs a known build unit and a whole count of at least one", () => {
   const validRemoval = { buildUnit: "sortingModule", count: 2 };
-  assert.equal(buildUnitRemovalFormSchema.safeParse(validRemoval).success, true);
+  assert.equal(
+    buildUnitRemovalFormSchema.safeParse(validRemoval).success,
+    true,
+  );
   assert.equal(
     buildUnitRemovalFormSchema.safeParse({ ...validRemoval, count: 0 }).success,
     false,
@@ -166,19 +173,25 @@ test("only a 5-module kit's device module takes the extra hardware", () => {
     }),
     partWith("M3 screw", 100, { fiveModuleDeviceExtraQuantity: 12 }),
   ];
-  const quantitiesFor = (moduleCounts: Parameters<typeof partNeedsForModules>[1]) =>
+  const quantitiesFor = (
+    moduleCounts: Parameters<typeof partNeedsForModules>[1],
+  ) =>
     partNeedsForModules(hardware, moduleCounts).map((partNeed) => [
       partNeed.itemName,
       partNeed.quantityNeeded,
     ]);
 
-  assert.deepEqual(quantitiesFor(moduleCountsOfBuildUnits("threeModuleKit", 1)), [
-    ["M3 nut", 2],
-  ]);
-  assert.deepEqual(quantitiesFor(moduleCountsOfBuildUnits("fiveModuleKit", 1)), [
-    ["M3 nut", 6],
-    ["M3 screw", 12],
-  ]);
+  assert.deepEqual(
+    quantitiesFor(moduleCountsOfBuildUnits("threeModuleKit", 1)),
+    [["M3 nut", 2]],
+  );
+  assert.deepEqual(
+    quantitiesFor(moduleCountsOfBuildUnits("fiveModuleKit", 1)),
+    [
+      ["M3 nut", 6],
+      ["M3 screw", 12],
+    ],
+  );
   assert.deepEqual(
     moduleChecklistOf(
       hardware.map((part) => ({ ...part, location: null })),
@@ -196,5 +209,29 @@ test("only a 5-module kit's device module takes the extra hardware", () => {
   assert.equal(
     buildCapacityOf(hardware, "fiveModuleDeviceModule").buildableCount,
     8,
+  );
+});
+
+test("kit contents total each part for a 3-module and a 5-module kit", () => {
+  const parts = [
+    partWith("SG90 servo", 0, { sortingModuleQuantity: 3 }),
+    partWith("ESP32", 0, { deviceModuleQuantity: 1 }),
+    partWith("M3 nut", 0, {
+      deviceModuleQuantity: 8,
+      fiveModuleDeviceExtraQuantity: 4,
+    }),
+    partWith("Shipping label", 0, {}),
+  ];
+  assert.deepEqual(
+    kitContentsOf(parts).map((entry) => [
+      entry.itemName,
+      entry.threeModuleKitQuantity,
+      entry.fiveModuleKitQuantity,
+    ]),
+    [
+      ["ESP32", 1, 1],
+      ["M3 nut", 8, 12],
+      ["SG90 servo", 9, 15],
+    ],
   );
 });

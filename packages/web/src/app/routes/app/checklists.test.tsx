@@ -114,28 +114,17 @@ describe("ChecklistsPage", () => {
     await vi.waitFor(() => expect(print).toHaveBeenCalledTimes(1));
   });
 
-  it("copies a module's checklist as a Markdown table or a list", async () => {
+  it("copies a module's checklist as a list, a Markdown table or an HTML table", async () => {
     const user = userEvent.setup();
     renderChecklistsPage();
+    const copyFrom = async (menuName: string, formatName: RegExp) => {
+      await user.click(screen.getByRole("button", { name: menuName }));
+      await user.click(
+        await screen.findByRole("menuitem", { name: formatName }),
+      );
+    };
 
-    await user.click(
-      screen.getByRole("button", { name: "Copy Sorting module checklist" }),
-    );
-    await user.click(
-      await screen.findByRole("menuitem", { name: /as a markdown table/i }),
-    );
-    await vi.waitFor(async () =>
-      expect(await navigator.clipboard.readText()).toContain(
-        "| 3 | Positional servo |  |",
-      ),
-    );
-
-    await user.click(
-      screen.getByRole("button", { name: "Copy Sorting module checklist" }),
-    );
-    await user.click(
-      await screen.findByRole("menuitem", { name: /as a list/i }),
-    );
+    await copyFrom("Copy Sorting module checklist", /as a list/i);
     await vi.waitFor(async () =>
       expect(await navigator.clipboard.readText()).toBe(
         [
@@ -146,6 +135,73 @@ describe("ChecklistsPage", () => {
         ].join("\n"),
       ),
     );
+
+    await copyFrom("Copy Sorting module checklist", /as a markdown table/i);
+    await vi.waitFor(async () =>
+      expect(await navigator.clipboard.readText()).toContain(
+        "| 3 | Positional servo |  |",
+      ),
+    );
+
+    await user.click(
+      screen.getByRole("button", { name: "Copy Sorting module checklist" }),
+    );
+    expect(
+      await screen.findByRole("menuitem", { name: /as an html table/i }),
+    ).toBeInTheDocument();
+  });
+
+  it("copies every kit's contents, with HTML as both rich text and source", async () => {
+    const textOf = (blob: Blob) =>
+      new Promise<string>((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result as string);
+        reader.readAsText(blob);
+      });
+    const user = userEvent.setup();
+    const write = vi
+      .spyOn(navigator.clipboard, "write")
+      .mockResolvedValue(undefined);
+    renderChecklistsPage();
+
+    await user.keyboard("mk");
+    await vi.waitFor(async () =>
+      expect(await navigator.clipboard.readText()).toBe(
+        [
+          "| Item | Quantity 3 | Quantity 5 |",
+          "| --- | --: | --: |",
+          "| IR sensor | 4 | 6 |",
+          "| M3 nut | 0 | 4 |",
+          "| Positional servo | 9 | 15 |",
+        ].join("\n"),
+      ),
+    );
+
+    vi.stubGlobal(
+      "ClipboardItem",
+      class {
+        itemsByType: Record<string, Blob>;
+        constructor(itemsByType: Record<string, Blob>) {
+          this.itemsByType = itemsByType;
+        }
+      },
+    );
+    await user.click(
+      screen.getByRole("button", { name: "Copy what is included in each kit" }),
+    );
+    await user.click(
+      await screen.findByRole("menuitem", { name: /as an html table/i }),
+    );
+    await vi.waitFor(() => expect(write).toHaveBeenCalledTimes(1));
+    const [clipboardItem] = write.mock.calls[0][0] as unknown as {
+      itemsByType: Record<string, Blob>;
+    }[];
+    const html = await textOf(clipboardItem.itemsByType["text/html"]);
+    expect(html).toContain(
+      '<tr><td>Positional servo</td><td style="text-align: right">9</td><td style="text-align: right">15</td></tr>',
+    );
+    expect(await textOf(clipboardItem.itemsByType["text/plain"])).toBe(html);
+    vi.unstubAllGlobals();
   });
 
   it("asks to set up kit parts when no item is one", () => {
