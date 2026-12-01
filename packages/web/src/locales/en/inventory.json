@@ -70,6 +70,13 @@
       "tagLabel": "Tag",
       "allTags": "All tags"
     },
+    "kitUsage": {
+      "label": "Where {{name}} goes in a kit",
+      "feederModuleQuantity": "Feeder ×{{count}}",
+      "deviceModuleQuantity": "Device ×{{count}}",
+      "sortingModuleQuantity": "Sorting ×{{count}}",
+      "fiveModuleDeviceExtraQuantity": "5-module device +{{count}}"
+    },
     "columns": {
       "name": "Item",
       "location": "Location",
@@ -78,7 +85,8 @@
       "unitCost": "Unit cost",
       "value": "Value",
       "actions": "Actions",
-      "tags": "Tags"
+      "tags": "Tags",
+      "kit": "Kit part"
     },
     "noValue": "None",
     "quantityValue": "{{quantity}} in stock",

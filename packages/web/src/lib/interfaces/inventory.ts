@@ -157,3 +157,8 @@ export interface WholeNumberInputProps {
   autoFocus?: boolean;
   onKeyDown?: KeyboardEventHandler<HTMLInputElement>;
 }
+
+export interface KitPartUsageProps {
+  item: InventoryItem;
+  className?: string;
+}

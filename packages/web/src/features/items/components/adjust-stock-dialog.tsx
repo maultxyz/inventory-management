@@ -109,7 +109,7 @@ function AdjustStockForm({
     <>
       <DialogHeader>
         <DialogTitle>{t("items.adjust.title")}</DialogTitle>
-        <DialogDescription>{description}        </DialogDescription>
+        <DialogDescription>{description} </DialogDescription>
       </DialogHeader>
       <form
         id="adjust-stock-form"
@@ -210,9 +210,7 @@ function AdjustStockForm({
                 onKeyDown={saveOnEnter}
                 aria-invalid={fieldState.invalid}
               />
-              {fieldState.invalid && (
-                <FieldError errors={[fieldState.error]} />
-              )}
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
           )}
         />

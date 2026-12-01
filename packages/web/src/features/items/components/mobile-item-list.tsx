@@ -1,5 +1,6 @@
 import { TagList } from "@/components/tag-list";
 import { Checkbox } from "@/components/ui/checkbox";
+import { KitPartUsage } from "@/features/items/components/kit-part-usage";
 import { ItemRowActions } from "@/features/items/components/item-row-actions";
 import { StockStatusBadge } from "@/features/items/components/stock-status-badge";
 import { HOTKEY_ITEM_ATTRIBUTE } from "@/lib/constants/hotkeys";
@@ -54,6 +55,10 @@ export function MobileItemList({
                   label={t("items.tagsOf", { name: item.name })}
                 />
               </div>
+              <KitPartUsage
+                item={item}
+                className="text-xs text-foreground/70"
+              />
             </div>
             <p className="flex shrink-0 flex-col items-end">
               <span className="text-2xs text-foreground/70">

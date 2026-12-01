@@ -8,6 +8,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { KitPartUsage } from "@/features/items/components/kit-part-usage";
 import { ItemRowActions } from "@/features/items/components/item-row-actions";
 import { StockStatusBadge } from "@/features/items/components/stock-status-badge";
 import { HOTKEY_ITEM_ATTRIBUTE } from "@/lib/constants/hotkeys";
@@ -17,7 +18,11 @@ import {
   formatUnitCostFromCents,
 } from "@/lib/format";
 import type { ItemListProps } from "@/lib/interfaces/inventory";
-import { stockValueCentsOf, unitCostCentsOf } from "@inventory/shared";
+import {
+  isKitPart,
+  stockValueCentsOf,
+  unitCostCentsOf,
+} from "@inventory/shared";
 import { useTranslation } from "react-i18next";
 
 export function ItemsTable({
@@ -52,6 +57,7 @@ export function ItemsTable({
           <TableHead>{t("items.columns.name")}</TableHead>
           <TableHead>{t("items.columns.location")}</TableHead>
           <TableHead>{t("items.columns.tags")}</TableHead>
+          <TableHead>{t("items.columns.kit")}</TableHead>
           <TableHead>{t("items.columns.status")}</TableHead>
           <TableHead className="text-right">
             {t("items.columns.quantity")}
@@ -97,6 +103,9 @@ export function ItemsTable({
               ) : (
                 noValue
               )}
+            </TableCell>
+            <TableCell className="max-w-56 whitespace-normal">
+              {isKitPart(item) ? <KitPartUsage item={item} /> : noValue}
             </TableCell>
             <TableCell>
               <StockStatusBadge item={item} />
