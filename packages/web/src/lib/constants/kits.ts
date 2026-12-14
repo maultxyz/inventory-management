@@ -6,5 +6,6 @@ export const KIT_PART_QUANTITY_FIELDS = [
   "feederModuleQuantity",
   "deviceModuleQuantity",
   "sortingModuleQuantity",
+  "extraPartsModuleQuantity",
   "fiveModuleDeviceExtraQuantity",
 ] as const;

@@ -50,6 +50,13 @@
       "when": 1795468251031,
       "tag": "0006_careful_morgan_stark",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797206746311,
+      "tag": "0007_shocking_marvel_zombies",
+      "breakpoints": true
     }
   ]
 }

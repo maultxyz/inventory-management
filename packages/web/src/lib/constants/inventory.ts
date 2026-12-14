@@ -57,6 +57,7 @@ export const EMPTY_ITEM_FORM: CreateItemFormValues = {
   feederModuleQuantity: 0,
   deviceModuleQuantity: 0,
   sortingModuleQuantity: 0,
+  extraPartsModuleQuantity: 0,
   fiveModuleDeviceExtraQuantity: 0,
   purchaseUrl: "",
   tags: [],
@@ -67,6 +68,7 @@ export const MODULE_QUANTITY_FIELDS = [
   "feederModuleQuantity",
   "deviceModuleQuantity",
   "sortingModuleQuantity",
+  "extraPartsModuleQuantity",
   "fiveModuleDeviceExtraQuantity",
 ] as const;
 

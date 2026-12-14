@@ -1,0 +1,1 @@
+ALTER TABLE "items" ADD COLUMN "extra_parts_module_quantity" integer DEFAULT 0 NOT NULL;

@@ -59,6 +59,7 @@ const itemDetailsShape = {
   feederModuleQuantity: wholeNumberSchema(0, ITEM_MODULE_QUANTITY_MAX),
   deviceModuleQuantity: wholeNumberSchema(0, ITEM_MODULE_QUANTITY_MAX),
   sortingModuleQuantity: wholeNumberSchema(0, ITEM_MODULE_QUANTITY_MAX),
+  extraPartsModuleQuantity: wholeNumberSchema(0, ITEM_MODULE_QUANTITY_MAX),
   fiveModuleDeviceExtraQuantity: wholeNumberSchema(
     0,
     ITEM_MODULE_QUANTITY_MAX,

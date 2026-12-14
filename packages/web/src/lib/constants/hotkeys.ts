@@ -91,6 +91,10 @@ export const HOTKEYS: Record<HotkeyId, HotkeyDefinition> = {
     keys: [{ key: "d", shift: true }],
   },
   printSortingModuleChecklist: { group: "checklists", keys: [{ key: "s" }] },
+  printExtraPartsModuleChecklist: {
+    group: "checklists",
+    keys: [{ key: "e" }],
+  },
   copyFeederModuleChecklistAsList: {
     group: "checklists",
     keys: [{ key: "l" }, { key: "f" }],
@@ -106,6 +110,10 @@ export const HOTKEYS: Record<HotkeyId, HotkeyDefinition> = {
   copySortingModuleChecklistAsList: {
     group: "checklists",
     keys: [{ key: "l" }, { key: "s" }],
+  },
+  copyExtraPartsModuleChecklistAsList: {
+    group: "checklists",
+    keys: [{ key: "l" }, { key: "e" }],
   },
   copyKitContentsAsList: {
     group: "checklists",
@@ -127,6 +135,10 @@ export const HOTKEYS: Record<HotkeyId, HotkeyDefinition> = {
     group: "checklists",
     keys: [{ key: "m" }, { key: "s" }],
   },
+  copyExtraPartsModuleChecklistAsMarkdownTable: {
+    group: "checklists",
+    keys: [{ key: "m" }, { key: "e" }],
+  },
   copyKitContentsAsMarkdownTable: {
     group: "checklists",
     keys: [{ key: "m" }, { key: "k" }],
@@ -146,6 +158,10 @@ export const HOTKEYS: Record<HotkeyId, HotkeyDefinition> = {
   copySortingModuleChecklistAsHtmlTable: {
     group: "checklists",
     keys: [{ key: "h" }, { key: "s" }],
+  },
+  copyExtraPartsModuleChecklistAsHtmlTable: {
+    group: "checklists",
+    keys: [{ key: "h" }, { key: "e" }],
   },
   copyKitContentsAsHtmlTable: {
     group: "checklists",

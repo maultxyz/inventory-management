@@ -28,6 +28,7 @@ export const CHECKLIST_PRINT_HOTKEYS: Record<ModuleType, HotkeyId> = {
   threeModuleDeviceModule: "printThreeModuleDeviceModuleChecklist",
   fiveModuleDeviceModule: "printFiveModuleDeviceModuleChecklist",
   sortingModule: "printSortingModuleChecklist",
+  extraPartsModule: "printExtraPartsModuleChecklist",
 };
 
 export const CHECKLIST_COPY_FORMATS: ChecklistCopyFormat[] = [
@@ -59,6 +60,11 @@ export const CHECKLIST_COPY_HOTKEYS: Record<
     list: "copySortingModuleChecklistAsList",
     markdownTable: "copySortingModuleChecklistAsMarkdownTable",
     htmlTable: "copySortingModuleChecklistAsHtmlTable",
+  },
+  extraPartsModule: {
+    list: "copyExtraPartsModuleChecklistAsList",
+    markdownTable: "copyExtraPartsModuleChecklistAsMarkdownTable",
+    htmlTable: "copyExtraPartsModuleChecklistAsHtmlTable",
   },
   kitContents: {
     list: "copyKitContentsAsList",

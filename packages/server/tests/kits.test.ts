@@ -20,6 +20,7 @@ function partWith(
       | "feederModuleQuantity"
       | "deviceModuleQuantity"
       | "sortingModuleQuantity"
+      | "extraPartsModuleQuantity"
       | "fiveModuleDeviceExtraQuantity"
     >
   >,
@@ -32,6 +33,7 @@ function partWith(
     feederModuleQuantity: 0,
     deviceModuleQuantity: 0,
     sortingModuleQuantity: 0,
+    extraPartsModuleQuantity: 0,
     fiveModuleDeviceExtraQuantity: 0,
     ...moduleQuantities,
   };
@@ -48,12 +50,13 @@ const parts = [
   partWith("Shipping label", 500, {}),
 ];
 
-test("a kit is one feeder, one device and three or five sorting modules", () => {
+test("a kit is one feeder, one device, three or five sorting modules and one set of extra parts", () => {
   assert.deepEqual(moduleCountsOfBuildUnits("threeModuleKit", 2), {
     feederModules: 2,
     deviceModules: 2,
     fiveModuleDeviceModules: 0,
     sortingModules: 6,
+    extraPartsModules: 2,
   });
   assert.deepEqual(
     moduleCountsOfKits({ threeModuleKits: 1, fiveModuleKits: 2 }),
@@ -62,6 +65,7 @@ test("a kit is one feeder, one device and three or five sorting modules", () => 
       deviceModules: 3,
       fiveModuleDeviceModules: 2,
       sortingModules: 13,
+      extraPartsModules: 3,
     },
   );
 });
@@ -83,6 +87,28 @@ test("capacity is set by the scarcest part and names every limiting part", () =>
   assert.equal(
     buildCapacityOf(parts, "threeModuleDeviceModule").buildableCount,
     3,
+  );
+});
+
+test("extra parts are packed once per kit, whatever its size", () => {
+  const partsWithExtras = [
+    partWith("Spare screw bag", 7, { extraPartsModuleQuantity: 2 }),
+  ];
+  assert.equal(
+    buildCapacityOf(partsWithExtras, "threeModuleKit").buildableCount,
+    3,
+  );
+  assert.equal(
+    buildCapacityOf(partsWithExtras, "fiveModuleKit").buildableCount,
+    3,
+  );
+  assert.equal(
+    buildCapacityOf(partsWithExtras, "extraPartsModule").buildableCount,
+    3,
+  );
+  assert.equal(
+    buildCapacityOf(partsWithExtras, "sortingModule").hasAssignedParts,
+    false,
   );
 });
 

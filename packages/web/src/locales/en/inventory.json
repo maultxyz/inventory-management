@@ -75,6 +75,7 @@
       "feederModuleQuantity": "Feeder ×{{count}}",
       "deviceModuleQuantity": "Device ×{{count}}",
       "sortingModuleQuantity": "Sorting ×{{count}}",
+      "extraPartsModuleQuantity": "Extra parts ×{{count}}",
       "fiveModuleDeviceExtraQuantity": "5-module device +{{count}}"
     },
     "columns": {
@@ -118,8 +119,9 @@
       "feederModuleQuantity": "Feeder",
       "deviceModuleQuantity": "Device",
       "sortingModuleQuantity": "Sorting",
+      "extraPartsModuleQuantity": "Extra parts",
       "fiveModuleDeviceExtraQuantity": "5-module device extra",
-      "moduleUsageDescription": "How many of this item go into one feeder, device and sorting module, and how many more the device module of a 5-module kit needs on top of the device count. Leave at 0 if it is not a kit part.",
+      "moduleUsageDescription": "How many of this item go into one feeder, device and sorting module and each kit's extra parts, and how many more the device module of a 5-module kit needs on top of the device count. Leave at 0 if it is not a kit part.",
       "purchaseUrl": "Purchase link",
       "purchaseUrlPlaceholder": "https://",
       "lotPrice": "Lot price ({{currency}})",
@@ -235,7 +237,8 @@
       "feederModule": "Feeder modules",
       "threeModuleDeviceModule": "Device modules (3-module kit)",
       "fiveModuleDeviceModule": "Device modules (5-module kit)",
-      "sortingModule": "Sorting modules"
+      "sortingModule": "Sorting modules",
+      "extraPartsModule": "Extra parts"
     },
     "unitNames": {
       "threeModuleKit": "3-module kit",
@@ -243,7 +246,8 @@
       "feederModule": "Feeder module",
       "threeModuleDeviceModule": "Device module (3-module kit)",
       "fiveModuleDeviceModule": "Device module (5-module kit)",
-      "sortingModule": "Sorting module"
+      "sortingModule": "Sorting module",
+      "extraPartsModule": "Extra parts"
     },
     "unitCount": {
       "threeModuleKit_one": "{{count}} 3-module kit",
@@ -257,7 +261,9 @@
       "threeModuleDeviceModule_other": "{{count}} device modules (3-module kit)",
       "fiveModuleDeviceModule_other": "{{count}} device modules (5-module kit)",
       "sortingModule_one": "{{count}} sorting module",
-      "sortingModule_other": "{{count}} sorting modules"
+      "sortingModule_other": "{{count}} sorting modules",
+      "extraPartsModule_one": "{{count}} set of extra parts",
+      "extraPartsModule_other": "{{count}} sets of extra parts"
     },
     "capacity": {
       "heading": "What you can pack now",
@@ -269,12 +275,12 @@
     },
     "setup": {
       "title": "Set up your kit parts",
-      "description": "Edit an item and fill in how many go into each feeder, device and sorting module, plus any extra the device module of a 5-module kit needs. Kit stats appear once at least one item is a kit part.",
+      "description": "Edit an item and fill in how many go into each feeder, device and sorting module and each kit's extra parts, plus any extra the device module of a 5-module kit needs. Kit stats appear once at least one item is a kit part.",
       "action": "Go to items"
     },
     "planner": {
       "heading": "Plan kits",
-      "description": "A kit is 1 feeder module, 1 device module and 3 or 5 sorting modules.",
+      "description": "A kit is 1 feeder module, 1 device module, 3 or 5 sorting modules and 1 set of extra parts.",
       "threeModuleKits": "3-module kits needed",
       "fiveModuleKits": "5-module kits needed",
       "empty": "Enter how many kits you need to see what you have and what is missing.",

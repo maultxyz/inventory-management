@@ -20,6 +20,7 @@ export interface InventoryItem {
   feederModuleQuantity: number;
   deviceModuleQuantity: number;
   sortingModuleQuantity: number;
+  extraPartsModuleQuantity: number;
   fiveModuleDeviceExtraQuantity: number;
   purchaseUrl: string | null;
   tags: string[];
@@ -41,6 +42,7 @@ export interface ModuleCounts {
   deviceModules: number;
   fiveModuleDeviceModules: number;
   sortingModules: number;
+  extraPartsModules: number;
 }
 
 export interface KitCounts {

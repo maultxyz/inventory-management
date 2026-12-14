@@ -33,6 +33,7 @@ function partWith(
     feederModuleQuantity: 0,
     deviceModuleQuantity: 0,
     sortingModuleQuantity: 0,
+    extraPartsModuleQuantity: 0,
     fiveModuleDeviceExtraQuantity: 0,
     purchaseUrl: null,
     tags: [],

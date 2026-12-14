@@ -23,6 +23,7 @@ export const BUILD_UNITS = [
   "threeModuleDeviceModule",
   "fiveModuleDeviceModule",
   "sortingModule",
+  "extraPartsModule",
 ] as const;
 
 export const MODULE_TYPES = [
@@ -30,6 +31,7 @@ export const MODULE_TYPES = [
   "threeModuleDeviceModule",
   "fiveModuleDeviceModule",
   "sortingModule",
+  "extraPartsModule",
 ] as const satisfies readonly (typeof BUILD_UNITS)[number][];
 
 export const STOCK_MOVEMENT_REASONS = [

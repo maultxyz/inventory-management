@@ -7,4 +7,5 @@ export const BUILD_UNIT_NAMES: Record<BuildUnit, string> = {
   threeModuleDeviceModule: "device module (3-module kit)",
   fiveModuleDeviceModule: "device module (5-module kit)",
   sortingModule: "sorting module",
+  extraPartsModule: "extra parts",
 };

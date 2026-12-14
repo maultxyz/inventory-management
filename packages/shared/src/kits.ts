@@ -19,6 +19,7 @@ type KitPart = Pick<
   | "feederModuleQuantity"
   | "deviceModuleQuantity"
   | "sortingModuleQuantity"
+  | "extraPartsModuleQuantity"
   | "fiveModuleDeviceExtraQuantity"
 >;
 
@@ -28,36 +29,49 @@ export const MODULE_COUNTS_BY_BUILD_UNIT: Record<BuildUnit, ModuleCounts> = {
     deviceModules: 1,
     fiveModuleDeviceModules: 0,
     sortingModules: 3,
+    extraPartsModules: 1,
   },
   fiveModuleKit: {
     feederModules: 1,
     deviceModules: 1,
     fiveModuleDeviceModules: 1,
     sortingModules: 5,
+    extraPartsModules: 1,
   },
   feederModule: {
     feederModules: 1,
     deviceModules: 0,
     fiveModuleDeviceModules: 0,
     sortingModules: 0,
+    extraPartsModules: 0,
   },
   threeModuleDeviceModule: {
     feederModules: 0,
     deviceModules: 1,
     fiveModuleDeviceModules: 0,
     sortingModules: 0,
+    extraPartsModules: 0,
   },
   fiveModuleDeviceModule: {
     feederModules: 0,
     deviceModules: 1,
     fiveModuleDeviceModules: 1,
     sortingModules: 0,
+    extraPartsModules: 0,
   },
   sortingModule: {
     feederModules: 0,
     deviceModules: 0,
     fiveModuleDeviceModules: 0,
     sortingModules: 1,
+    extraPartsModules: 0,
+  },
+  extraPartsModule: {
+    feederModules: 0,
+    deviceModules: 0,
+    fiveModuleDeviceModules: 0,
+    sortingModules: 0,
+    extraPartsModules: 1,
   },
 };
 
@@ -71,6 +85,7 @@ export function moduleCountsOfBuildUnits(
     deviceModules: perUnit.deviceModules * count,
     fiveModuleDeviceModules: perUnit.fiveModuleDeviceModules * count,
     sortingModules: perUnit.sortingModules * count,
+    extraPartsModules: perUnit.extraPartsModules * count,
   };
 }
 
@@ -91,6 +106,8 @@ export function moduleCountsOfKits(kitCounts: KitCounts): ModuleCounts {
       fiveModuleKits.fiveModuleDeviceModules,
     sortingModules:
       threeModuleKits.sortingModules + fiveModuleKits.sortingModules,
+    extraPartsModules:
+      threeModuleKits.extraPartsModules + fiveModuleKits.extraPartsModules,
   };
 }
 
@@ -102,6 +119,7 @@ export function quantityNeededForModules(
     part.feederModuleQuantity * moduleCounts.feederModules +
     part.deviceModuleQuantity * moduleCounts.deviceModules +
     part.sortingModuleQuantity * moduleCounts.sortingModules +
+    part.extraPartsModuleQuantity * moduleCounts.extraPartsModules +
     part.fiveModuleDeviceExtraQuantity * moduleCounts.fiveModuleDeviceModules
   );
 }
@@ -111,6 +129,7 @@ export function isKitPart(part: KitPart): boolean {
     part.feederModuleQuantity > 0 ||
     part.deviceModuleQuantity > 0 ||
     part.sortingModuleQuantity > 0 ||
+    part.extraPartsModuleQuantity > 0 ||
     part.fiveModuleDeviceExtraQuantity > 0
   );
 }
