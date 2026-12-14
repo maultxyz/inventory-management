@@ -41,6 +41,7 @@ export type HotkeyId =
   | "removeBuildUnits"
   | "planThreeModuleKits"
   | "planFiveModuleKits"
+  | "planExtraPartsKits"
   | "printFeederModuleChecklist"
   | "printThreeModuleDeviceModuleChecklist"
   | "printFiveModuleDeviceModuleChecklist"

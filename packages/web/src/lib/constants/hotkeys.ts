@@ -81,6 +81,7 @@ export const HOTKEYS: Record<HotkeyId, HotkeyDefinition> = {
   removeBuildUnits: { group: "overview", keys: [{ key: "r" }] },
   planThreeModuleKits: { group: "overview", keys: [{ key: "3" }] },
   planFiveModuleKits: { group: "overview", keys: [{ key: "5" }] },
+  planExtraPartsKits: { group: "overview", keys: [{ key: "e" }] },
   printFeederModuleChecklist: { group: "checklists", keys: [{ key: "f" }] },
   printThreeModuleDeviceModuleChecklist: {
     group: "checklists",

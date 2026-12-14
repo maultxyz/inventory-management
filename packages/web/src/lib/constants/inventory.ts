@@ -75,6 +75,7 @@ export const MODULE_QUANTITY_FIELDS = [
 export const EMPTY_KIT_COUNTS: KitCounts = {
   threeModuleKits: 0,
   fiveModuleKits: 0,
+  extraPartsKits: 0,
 };
 
 export const EMPTY_BUILD_UNIT_REMOVAL_FORM: BuildUnitRemovalFormValues = {

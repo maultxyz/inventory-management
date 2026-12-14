@@ -38,7 +38,11 @@ vi.mock("@/features/stock-movements/api/use-stock-movements", () => ({
 }));
 
 vi.mock("@/features/kits/lib/kit-counts-storage", () => ({
-  readStoredKitCounts: () => ({ threeModuleKits: 0, fiveModuleKits: 0 }),
+  readStoredKitCounts: () => ({
+    threeModuleKits: 0,
+    fiveModuleKits: 0,
+    extraPartsKits: 0,
+  }),
   storeKitCounts: vi.fn(),
 }));
 
@@ -164,6 +168,45 @@ describe("HomePage kit stats", () => {
       expect(itemActions.removeBuildUnitsFromStock).toHaveBeenCalledWith({
         buildUnit: "threeModuleKit",
         count: 2,
+      }),
+    );
+  });
+
+  it("plans and removes extra parts kits on their own", async () => {
+    itemsState.items = [
+      ...itemsState.items,
+      partWith("Spare screw bag", 5, { extraPartsModuleQuantity: 2 }),
+    ];
+    const user = userEvent.setup();
+    renderHomePage();
+    await user.type(screen.getByLabelText("3-module kits needed"), "1");
+    await user.type(screen.getByLabelText("Extra parts kits needed"), "2");
+    expect(
+      await screen.findByText(
+        "You are missing 1 part for 1 3-module kit and 2 extra parts kits.",
+      ),
+    ).toBeInTheDocument();
+    const screwRow = screen.getByRole("row", { name: /Spare screw bag/ });
+    expect(within(screwRow).getByText("6")).toBeInTheDocument();
+    expect(within(screwRow).getByText("1 short")).toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("button", { name: /^Remove from inventory/ }),
+    );
+    const dialog = await screen.findByRole("dialog");
+    await user.click(within(dialog).getByLabelText("What you packed"));
+    await user.click(
+      await screen.findByRole("option", { name: "Extra parts kit" }),
+    );
+    const removeButton = within(dialog).getByRole("button", {
+      name: "Remove parts",
+    });
+    await waitFor(() => expect(removeButton).toBeEnabled());
+    await user.click(removeButton);
+    await waitFor(() =>
+      expect(itemActions.removeBuildUnitsFromStock).toHaveBeenCalledWith({
+        buildUnit: "extraPartsModule",
+        count: 1,
       }),
     );
   });

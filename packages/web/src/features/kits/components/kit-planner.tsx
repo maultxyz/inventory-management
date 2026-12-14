@@ -12,6 +12,7 @@ import type { KitPlannerProps } from "@/lib/interfaces/inventory";
 import { kitPlanFormSchema } from "@/schemas/kit-plan.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
+  BUILD_UNIT_BY_KIT_COUNT_FIELD,
   moduleCountsOfKits,
   partNeedsForModules,
   type KitCounts,
@@ -48,29 +49,26 @@ export function KitPlanner({ items }: KitPlannerProps) {
     (partNeed) => partNeed.quantityMissing > 0,
   ).length;
   const plannedKitLabels = kitCounts
-    ? [
-        kitCounts.threeModuleKits > 0 &&
-          t("kits.unitCount.threeModuleKit", {
-            count: kitCounts.threeModuleKits,
-          }),
-        kitCounts.fiveModuleKits > 0 &&
-          t("kits.unitCount.fiveModuleKit", {
-            count: kitCounts.fiveModuleKits,
-          }),
-      ].filter((label): label is string => !!label)
+    ? KIT_COUNT_FIELDS.filter(
+        (kitCountField) => kitCounts[kitCountField] > 0,
+      ).map((kitCountField) =>
+        t(`kits.unitCount.${BUILD_UNIT_BY_KIT_COUNT_FIELD[kitCountField]}`, {
+          count: kitCounts[kitCountField],
+        }),
+      )
     : [];
   const plannedKits =
-    plannedKitLabels.length === 2
+    plannedKitLabels.length > 1
       ? t("kits.planner.kitsJoin", {
-          first: plannedKitLabels[0],
-          second: plannedKitLabels[1],
+          first: plannedKitLabels.slice(0, -1).join(", "),
+          second: plannedKitLabels.at(-1),
         })
       : plannedKitLabels[0];
 
   return (
     <div className="flex flex-col gap-3 md:gap-2">
       <form
-        className="grid grid-cols-2 gap-3 sm:max-w-md md:gap-2"
+        className="grid grid-cols-2 gap-3 sm:max-w-xl sm:grid-cols-3 md:gap-2"
         onSubmit={(event) => event.preventDefault()}
       >
         {KIT_COUNT_FIELDS.map((kitCountField) => (

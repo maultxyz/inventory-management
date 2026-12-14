@@ -59,13 +59,17 @@ test("a kit is one feeder, one device, three or five sorting modules and one set
     extraPartsModules: 2,
   });
   assert.deepEqual(
-    moduleCountsOfKits({ threeModuleKits: 1, fiveModuleKits: 2 }),
+    moduleCountsOfKits({
+      threeModuleKits: 1,
+      fiveModuleKits: 2,
+      extraPartsKits: 4,
+    }),
     {
       feederModules: 3,
       deviceModules: 3,
       fiveModuleDeviceModules: 2,
       sortingModules: 13,
-      extraPartsModules: 3,
+      extraPartsModules: 7,
     },
   );
 });
@@ -124,7 +128,11 @@ test("capacity reports when no part is assigned to the build unit", () => {
 test("a kit plan lists needed, in stock and missing, most missing first", () => {
   const partNeeds = partNeedsForModules(
     parts,
-    moduleCountsOfKits({ threeModuleKits: 1, fiveModuleKits: 1 }),
+    moduleCountsOfKits({
+      threeModuleKits: 1,
+      fiveModuleKits: 1,
+      extraPartsKits: 0,
+    }),
   );
   assert.deepEqual(
     partNeeds.map((partNeed) => [

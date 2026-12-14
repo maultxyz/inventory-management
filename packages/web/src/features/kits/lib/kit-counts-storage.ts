@@ -9,7 +9,10 @@ export function readStoredKitCounts(): KitCounts {
   try {
     const stored = localStorage.getItem(KIT_COUNTS_STORAGE_KEY);
     if (!stored) return EMPTY_KIT_COUNTS;
-    const parsed = kitPlanFormSchema.safeParse(JSON.parse(stored));
+    const parsed = kitPlanFormSchema.safeParse({
+      ...EMPTY_KIT_COUNTS,
+      ...JSON.parse(stored),
+    });
     return parsed.success ? parsed.data : EMPTY_KIT_COUNTS;
   } catch {
     return EMPTY_KIT_COUNTS;

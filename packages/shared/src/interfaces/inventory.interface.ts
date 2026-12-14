@@ -48,6 +48,7 @@ export interface ModuleCounts {
 export interface KitCounts {
   threeModuleKits: number;
   fiveModuleKits: number;
+  extraPartsKits: number;
 }
 
 export interface PartNeed {

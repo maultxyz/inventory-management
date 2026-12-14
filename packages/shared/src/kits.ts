@@ -89,26 +89,33 @@ export function moduleCountsOfBuildUnits(
   };
 }
 
-export function moduleCountsOfKits(kitCounts: KitCounts): ModuleCounts {
-  const threeModuleKits = moduleCountsOfBuildUnits(
-    "threeModuleKit",
-    kitCounts.threeModuleKits,
-  );
-  const fiveModuleKits = moduleCountsOfBuildUnits(
-    "fiveModuleKit",
-    kitCounts.fiveModuleKits,
-  );
-  return {
-    feederModules: threeModuleKits.feederModules + fiveModuleKits.feederModules,
-    deviceModules: threeModuleKits.deviceModules + fiveModuleKits.deviceModules,
-    fiveModuleDeviceModules:
-      threeModuleKits.fiveModuleDeviceModules +
-      fiveModuleKits.fiveModuleDeviceModules,
-    sortingModules:
-      threeModuleKits.sortingModules + fiveModuleKits.sortingModules,
-    extraPartsModules:
-      threeModuleKits.extraPartsModules + fiveModuleKits.extraPartsModules,
+export const BUILD_UNIT_BY_KIT_COUNT_FIELD: Record<keyof KitCounts, BuildUnit> =
+  {
+    threeModuleKits: "threeModuleKit",
+    fiveModuleKits: "fiveModuleKit",
+    extraPartsKits: "extraPartsModule",
   };
+
+export function moduleCountsOfKits(kitCounts: KitCounts): ModuleCounts {
+  const kitCountFields = Object.keys(
+    BUILD_UNIT_BY_KIT_COUNT_FIELD,
+  ) as (keyof KitCounts)[];
+  return kitCountFields
+    .map((kitCountField) =>
+      moduleCountsOfBuildUnits(
+        BUILD_UNIT_BY_KIT_COUNT_FIELD[kitCountField],
+        kitCounts[kitCountField],
+      ),
+    )
+    .reduce((total, moduleCounts) => ({
+      feederModules: total.feederModules + moduleCounts.feederModules,
+      deviceModules: total.deviceModules + moduleCounts.deviceModules,
+      fiveModuleDeviceModules:
+        total.fiveModuleDeviceModules + moduleCounts.fiveModuleDeviceModules,
+      sortingModules: total.sortingModules + moduleCounts.sortingModules,
+      extraPartsModules:
+        total.extraPartsModules + moduleCounts.extraPartsModules,
+    }));
 }
 
 export function quantityNeededForModules(

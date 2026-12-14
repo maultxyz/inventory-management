@@ -13,4 +13,5 @@ const kitCountSchema = z
 export const kitPlanFormSchema = z.object({
   threeModuleKits: kitCountSchema,
   fiveModuleKits: kitCountSchema,
+  extraPartsKits: kitCountSchema,
 });

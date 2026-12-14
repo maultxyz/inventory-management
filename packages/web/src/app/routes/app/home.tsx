@@ -71,6 +71,9 @@ export default function HomePage() {
     planFiveModuleKits: hasKitParts
       ? () => focusKitCountField("fiveModuleKits")
       : undefined,
+    planExtraPartsKits: hasKitParts
+      ? () => focusKitCountField("extraPartsKits")
+      : undefined,
   });
 
   return (

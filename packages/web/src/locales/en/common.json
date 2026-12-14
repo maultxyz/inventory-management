@@ -120,6 +120,7 @@
       "removeBuildUnits": "Remove kits or modules from inventory",
       "planThreeModuleKits": "Enter 3-module kits needed",
       "planFiveModuleKits": "Enter 5-module kits needed",
+      "planExtraPartsKits": "Enter extra parts kits needed",
       "printFeederModuleChecklist": "Print feeder module checklists",
       "printThreeModuleDeviceModuleChecklist": "Print device module checklists for 3-module kits",
       "printFiveModuleDeviceModuleChecklist": "Print device module checklists for 5-module kits",

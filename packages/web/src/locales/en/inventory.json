@@ -238,7 +238,7 @@
       "threeModuleDeviceModule": "Device modules (3-module kit)",
       "fiveModuleDeviceModule": "Device modules (5-module kit)",
       "sortingModule": "Sorting modules",
-      "extraPartsModule": "Extra parts"
+      "extraPartsModule": "Extra parts kits"
     },
     "unitNames": {
       "threeModuleKit": "3-module kit",
@@ -247,7 +247,7 @@
       "threeModuleDeviceModule": "Device module (3-module kit)",
       "fiveModuleDeviceModule": "Device module (5-module kit)",
       "sortingModule": "Sorting module",
-      "extraPartsModule": "Extra parts"
+      "extraPartsModule": "Extra parts kit"
     },
     "unitCount": {
       "threeModuleKit_one": "{{count}} 3-module kit",
@@ -262,8 +262,8 @@
       "fiveModuleDeviceModule_other": "{{count}} device modules (5-module kit)",
       "sortingModule_one": "{{count}} sorting module",
       "sortingModule_other": "{{count}} sorting modules",
-      "extraPartsModule_one": "{{count}} set of extra parts",
-      "extraPartsModule_other": "{{count}} sets of extra parts"
+      "extraPartsModule_one": "{{count}} extra parts kit",
+      "extraPartsModule_other": "{{count}} extra parts kits"
     },
     "capacity": {
       "heading": "What you can pack now",
@@ -280,9 +280,10 @@
     },
     "planner": {
       "heading": "Plan kits",
-      "description": "A kit is 1 feeder module, 1 device module, 3 or 5 sorting modules and 1 set of extra parts.",
+      "description": "A kit is 1 feeder module, 1 device module, 3 or 5 sorting modules and 1 set of extra parts. An extra parts kit is that set on its own.",
       "threeModuleKits": "3-module kits needed",
       "fiveModuleKits": "5-module kits needed",
+      "extraPartsKits": "Extra parts kits needed",
       "empty": "Enter how many kits you need to see what you have and what is missing.",
       "enough": "You have every part for {{kits}}.",
       "missing_one": "You are missing {{count}} part for {{kits}}.",
