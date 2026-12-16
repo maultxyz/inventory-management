@@ -121,7 +121,7 @@
       "sortingModuleQuantity": "Sorting",
       "extraPartsModuleQuantity": "Extra parts",
       "fiveModuleDeviceExtraQuantity": "5-module device extra",
-      "moduleUsageDescription": "How many of this item go into one feeder, device and sorting module and each kit's extra parts, and how many more the device module of a 5-module kit needs on top of the device count. Leave at 0 if it is not a kit part.",
+      "moduleUsageDescription": "How many of this item go into one feeder, device and sorting module and one extra parts kit, and how many more the device module of a 5-module kit needs on top of the device count. Leave at 0 if it is not a kit part.",
       "purchaseUrl": "Purchase link",
       "purchaseUrlPlaceholder": "https://",
       "lotPrice": "Lot price ({{currency}})",
@@ -275,12 +275,12 @@
     },
     "setup": {
       "title": "Set up your kit parts",
-      "description": "Edit an item and fill in how many go into each feeder, device and sorting module and each kit's extra parts, plus any extra the device module of a 5-module kit needs. Kit stats appear once at least one item is a kit part.",
+      "description": "Edit an item and fill in how many go into each feeder, device and sorting module and one extra parts kit, plus any extra the device module of a 5-module kit needs. Kit stats appear once at least one item is a kit part.",
       "action": "Go to items"
     },
     "planner": {
       "heading": "Plan kits",
-      "description": "A kit is 1 feeder module, 1 device module, 3 or 5 sorting modules and 1 set of extra parts. An extra parts kit is that set on its own.",
+      "description": "A kit is 1 feeder module, 1 device module and 3 or 5 sorting modules. Extra parts kits are sold separately.",
       "threeModuleKits": "3-module kits needed",
       "fiveModuleKits": "5-module kits needed",
       "extraPartsKits": "Extra parts kits needed",

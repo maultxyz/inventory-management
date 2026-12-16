@@ -29,14 +29,14 @@ export const MODULE_COUNTS_BY_BUILD_UNIT: Record<BuildUnit, ModuleCounts> = {
     deviceModules: 1,
     fiveModuleDeviceModules: 0,
     sortingModules: 3,
-    extraPartsModules: 1,
+    extraPartsModules: 0,
   },
   fiveModuleKit: {
     feederModules: 1,
     deviceModules: 1,
     fiveModuleDeviceModules: 1,
     sortingModules: 5,
-    extraPartsModules: 1,
+    extraPartsModules: 0,
   },
   feederModule: {
     feederModules: 1,

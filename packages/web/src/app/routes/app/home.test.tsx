@@ -180,10 +180,10 @@ describe("HomePage kit stats", () => {
     const user = userEvent.setup();
     renderHomePage();
     await user.type(screen.getByLabelText("3-module kits needed"), "1");
-    await user.type(screen.getByLabelText("Extra parts kits needed"), "2");
+    await user.type(screen.getByLabelText("Extra parts kits needed"), "3");
     expect(
       await screen.findByText(
-        "You are missing 1 part for 1 3-module kit and 2 extra parts kits.",
+        "You are missing 1 part for 1 3-module kit and 3 extra parts kits.",
       ),
     ).toBeInTheDocument();
     const screwRow = screen.getByRole("row", { name: /Spare screw bag/ });

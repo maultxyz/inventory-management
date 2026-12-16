@@ -50,13 +50,13 @@ const parts = [
   partWith("Shipping label", 500, {}),
 ];
 
-test("a kit is one feeder, one device, three or five sorting modules and one set of extra parts", () => {
+test("a kit is one feeder, one device, three or five sorting modules, and extra parts kits are separate", () => {
   assert.deepEqual(moduleCountsOfBuildUnits("threeModuleKit", 2), {
     feederModules: 2,
     deviceModules: 2,
     fiveModuleDeviceModules: 0,
     sortingModules: 6,
-    extraPartsModules: 2,
+    extraPartsModules: 0,
   });
   assert.deepEqual(
     moduleCountsOfKits({
@@ -69,7 +69,7 @@ test("a kit is one feeder, one device, three or five sorting modules and one set
       deviceModules: 3,
       fiveModuleDeviceModules: 2,
       sortingModules: 13,
-      extraPartsModules: 7,
+      extraPartsModules: 4,
     },
   );
 });
@@ -94,17 +94,17 @@ test("capacity is set by the scarcest part and names every limiting part", () =>
   );
 });
 
-test("extra parts are packed once per kit, whatever its size", () => {
+test("extra parts go only into extra parts kits, never into 3 or 5 module kits", () => {
   const partsWithExtras = [
     partWith("Spare screw bag", 7, { extraPartsModuleQuantity: 2 }),
   ];
   assert.equal(
-    buildCapacityOf(partsWithExtras, "threeModuleKit").buildableCount,
-    3,
+    buildCapacityOf(partsWithExtras, "threeModuleKit").hasAssignedParts,
+    false,
   );
   assert.equal(
-    buildCapacityOf(partsWithExtras, "fiveModuleKit").buildableCount,
-    3,
+    buildCapacityOf(partsWithExtras, "fiveModuleKit").hasAssignedParts,
+    false,
   );
   assert.equal(
     buildCapacityOf(partsWithExtras, "extraPartsModule").buildableCount,
